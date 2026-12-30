@@ -18,6 +18,9 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+  errors:
+    # Hide the "package:flutter/material.dart is deprecated" messages
+    deprecated_member_use: ignore
 
 linter:
   # The lint rules applied to this project can be customized in the

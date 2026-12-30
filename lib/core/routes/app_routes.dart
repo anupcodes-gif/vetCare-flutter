@@ -4,7 +4,7 @@ import '../../pages/splash/splash_page.dart';
 import '../../pages/onboarding/onboarding_page.dart';
 import '../../pages/auth/login_page.dart';
 import '../../pages/auth/signup_page.dart';
-import '../../pages/home/home_page.dart';
+import '../../pages/main_shell/main_shell.dart';
 
 class AppRoutes {
   AppRoutes._();
@@ -20,6 +20,6 @@ class AppRoutes {
     onboarding: (_) => const OnboardingPage(),
     login: (_) => const LoginPage(),
     signup: (_) => const SignUpPage(),
-    home: (_) => const HomePage(),
+    home: (_) => const MainShell(),
   };
 }
