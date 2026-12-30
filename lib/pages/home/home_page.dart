@@ -1,54 +1,68 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
-import '../../core/routes/app_routes.dart';
+import '../../core/theme/app_text.dart';
+import '../../data/dummy_data.dart';
+import '../../widgets/section_header.dart';
+import 'widgets/appointment_card.dart';
+import 'widgets/home_header.dart';
+import 'widgets/my_animals_list.dart';
+import 'widgets/promo_banner.dart';
+import 'widgets/quick_stats.dart';
+import 'widgets/services_grid.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-
-  void _goToLogin(BuildContext context) {
-    Navigator.pushReplacementNamed(context, AppRoutes.login);
-  }
+  final VoidCallback onBookTap;
+  const HomePage({super.key, required this.onBookTap});
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) _goToLogin(context);
-      },
-      child: Scaffold(
-        body: SafeArea(
-          child: Stack(
+    return Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 100),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Positioned(
-                top: 12,
-                left: 16,
-                child: InkWell(
-                  onTap: () => _goToLogin(context),
-                  borderRadius: BorderRadius.circular(20),
-                  child: Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: AppColors.border),
-                    ),
-                    child: const Icon(Icons.chevron_left, size: 22),
-                  ),
-                ),
+              const HomeHeader(),
+              const SizedBox(height: 22),
+              PromoBanner(onBook: onBookTap),
+              const SizedBox(height: 22),
+              const QuickStats(),
+              const SizedBox(height: 28),
+              const SectionHeader(title: 'Our Services'),
+              const SizedBox(height: 16),
+              const ServicesGrid(),
+              const SizedBox(height: 28),
+              SectionHeader(
+                title: 'Upcoming Appointments',
+                actionText: 'See all',
+                onAction: onBookTap,
               ),
-              const Center(
-                child: Text(
-                  'Coming Soon',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
-                  ),
+              const SizedBox(height: 16),
+              for (final a in DummyData.appointments)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 14),
+                  child: AppointmentCard(appointment: a),
                 ),
-              ),
+              const SizedBox(height: 14),
+              const SectionHeader(title: 'My Animals'),
+              const SizedBox(height: 10),
+              const MyAnimalsList(),
             ],
           ),
+        ),
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () {},
+        backgroundColor: AppColors.accent,
+        foregroundColor: Colors.white,
+        elevation: 3,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        icon: const Icon(Icons.auto_awesome, size: 18),
+        label: Text(
+          'Ask AI Vet',
+          style: AppText.bodyDark.copyWith(color: Colors.white, fontSize: 13.5),
         ),
       ),
     );
